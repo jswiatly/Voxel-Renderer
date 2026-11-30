@@ -142,6 +142,14 @@ SurfaceMaterial materialForBlock(Block block) {
 }
 } // namespace
 
+void generateWorld(World& world, const TerrainParams& params) {
+
+};
+
+std::vector<Chunk> buildChunkMeshes(const World& world, int worldSize) {   
+
+};
+
 std::vector<Chunk> generateChunkedTerrain(World& world, const TerrainParams& params) {
     const int SIZE = params.worldSize;
     const int HALF = SIZE / 2;

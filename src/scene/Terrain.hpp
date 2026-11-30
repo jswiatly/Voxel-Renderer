@@ -24,3 +24,7 @@ inline constexpr int CHUNK_SIZE_Y = 256;
 inline constexpr int WORLD_SIZE = 1024;
 
 std::vector<Chunk> generateChunkedTerrain(World& world, const TerrainParams& params);
+
+void generateWorld(World& world, TerrainParams& params);
+
+std::vector<Chunk> buildChunkMeshes(const World& world, int worldSize);

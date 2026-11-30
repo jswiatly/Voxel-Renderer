@@ -34,11 +34,15 @@ FetchContent_Declare(tracy
     GIT_TAG        v0.14.1
     GIT_SHALLOW    TRUE
 )
+FetchContent_Declare(tinyobjloader
+    GIT_REPOSITORY https://github.com/tinyobjloader/tinyobjloader.git
+    GIT_TAG v2.0.0rc13
+)
 
 option(VOXEL_PROFILING "Build with Tracy profiler instrumentation" ON)
 set(TRACY_ENABLE ${VOXEL_PROFILING} CACHE BOOL "" FORCE)
 
-FetchContent_MakeAvailable(glfw glm imgui VulkanMemoryAllocator tracy)
+FetchContent_MakeAvailable(glfw glm imgui VulkanMemoryAllocator tracy tinyobjloader)
 
 add_library(imgui STATIC
     ${imgui_SOURCE_DIR}/imgui.cpp
@@ -85,6 +89,7 @@ add_executable(VoxelRenderer
     src/worldgen/CaveGenerator.cpp
     src/tools/Benchmark.cpp
     src/scene/Entity.cpp
+    src/scene/ObjLoader.cpp
 )
 
 target_include_directories(VoxelRenderer PRIVATE src)
@@ -96,6 +101,7 @@ target_link_libraries(VoxelRenderer PRIVATE
     imgui
     GPUOpen::VulkanMemoryAllocator
     Tracy::TracyClient
+    tinyobjloader
 )
 
 find_program(CLANG_UML_EXECUTABLE NAMES clang-uml clang-uml.exe HINTS
