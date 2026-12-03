@@ -1,0 +1,652 @@
+@startuml
+class "std::chrono::time_point<std::chrono::steady_clock>" as C_0007266598699661834830
+class C_0007266598699661834830 {
+__
+}
+class "std::vector<ValidationLogger::Entry>" as C_0005911076960230936330
+class C_0005911076960230936330 {
+__
+}
+class "std::string" as C_0005016775666417918015
+class C_0005016775666417918015 {
+__
+}
+class "std::vector<Vertex>" as C_0004030648612144945553
+class C_0004030648612144945553 {
+__
+}
+class "std::vector<uint32_t>" as C_0016534568085049769217
+class C_0016534568085049769217 {
+__
+}
+class "std::vector<char>" as C_0009931248724205889199
+class C_0009931248724205889199 {
+__
+}
+class "std::vector<Mesh>" as C_0010209725340762499080
+class C_0010209725340762499080 {
+__
+}
+class "std::vector<VkCommandBuffer_T *>" as C_0000399066951755319000
+class C_0000399066951755319000 {
+__
+}
+class "std::vector<VkSemaphore_T *>" as C_0008712699489513498051
+class C_0008712699489513498051 {
+__
+}
+class "std::vector<VkFence_T *>" as C_0008758998419598225250
+class C_0008758998419598225250 {
+__
+}
+class "std::vector<VkBuffer_T *>" as C_0004657630820803965771
+class C_0004657630820803965771 {
+__
+}
+class "std::vector<VmaAllocation_T *>" as C_0000889233989573441300
+class C_0000889233989573441300 {
+__
+}
+class "std::vector<void *>" as C_0010719466398160568555
+class C_0010719466398160568555 {
+__
+}
+class "std::vector<VkDescriptorSet_T *>" as C_0017198007712848621832
+class C_0017198007712848621832 {
+__
+}
+class "std::vector<VkSurfaceFormatKHR>" as C_0006520968228574216655
+class C_0006520968228574216655 {
+__
+}
+class "std::vector<VkPresentModeKHR>" as C_0006365318248119751687
+class C_0006365318248119751687 {
+__
+}
+class "std::vector<VkFormat>" as C_0017585778497112289555
+class C_0017585778497112289555 {
+__
+}
+class "std::vector<VkImage_T *>" as C_0017566831327397059886
+class C_0017566831327397059886 {
+__
+}
+class "std::vector<VkImageView_T *>" as C_0002279127710303554657
+class C_0002279127710303554657 {
+__
+}
+class "std::vector<VkFramebuffer_T *>" as C_0012525591231535981228
+class C_0012525591231535981228 {
+__
+}
+class "std::vector<std::string>" as C_0008261390615332338001
+class C_0008261390615332338001 {
+__
+}
+class "std::vector<const char *>" as C_0012325347675355615514
+class C_0012325347675355615514 {
+__
+}
+class "std::vector<uint8_t>" as C_0007888167979440707716
+class C_0007888167979440707716 {
+__
+}
+class "glm::vec<4,float,defaultp>" as C_0017323141133287633692
+class C_0017323141133287633692 {
+__
+}
+class "glm::vec<3,float,defaultp>" as C_0006229870000192537305
+class C_0006229870000192537305 {
+__
+}
+class "glm::mat<4,4,float,defaultp>" as C_0011668248383743793436
+class C_0011668248383743793436 {
+__
+}
+class "vkr::Time" as C_0006901343979536282225
+class C_0006901343979536282225 {
++Time() : void
+..
++getDeltaTime() const : float
++getGameTimeMinutes() const : double
++getGameTimeSeconds() const : double
++getRealTimeSeconds() const : double
++reset() : void
++update() : void
+__
+{static} +GAME_TIME_SCALE : const double
+-m_deltaTime : float
+-m_gameTimeSeconds : double
+-m_realTimeSeconds : double
+}
+class "ValidationLogger" as C_0004402681799251141382
+class C_0004402681799251141382 {
+-append() : void
++cleanup() : void
+{static} -debugCallback() : VkBool32
++drawImGuiWindow() : void
++makeCreateInfo() : VkDebugUtilsMessengerCreateInfoEXT
++setup() : void
+__
+-m_messenger : VkDebugUtilsMessengerEXT
+-m_mutex : std::mutex
+}
+class "ValidationLogger::Entry" as C_0017367311822273118008
+class C_0017367311822273118008 {
+__
++severity : VkDebugUtilsMessageSeverityFlagBitsEXT
+}
+class "ImGuiLayer" as C_0004231366896648126515
+class C_0004231366896648126515 {
++cleanup() : void
+-createDescriptorPool() : void
++draw() : void
++init() : void
++newFrame() : void
++render() : void
++renderDrawData() : void
+__
+{static} -FRAME_HISTORY : const int
+-m_cpuTimes : float[240]
+-m_frameOffset : int
+-m_frameSampleCount : int
+-m_frameTimes : float[240]
+-m_gpuTimes : float[240]
+-m_pool : VkDescriptorPool
+-m_showCrosshair : bool
+-m_showOrientationGizmo : bool
+-m_showPlayerHud : bool
+}
+class "ImGuiLayer::RenderStats" as C_0004486909978997087776
+class C_0004486909978997087776 {
+__
++cpuTimeMs : float
++gpuTimeMs : float
++sceneDrawCalls : uint32_t
++terrainChunksDrawn : uint32_t
++terrainChunksTotal : uint32_t
++waterChunksDrawn : uint32_t
++waterChunksTotal : uint32_t
+}
+class "InputHandler" as C_0012115948801518301005
+class C_0012115948801518301005 {
++init() : void
++process() : void
+__
+-m_cursorMode : bool
+-m_f5WasPressed : bool
+-m_fKeyWasPressed : bool
+-m_firstMouse : bool
+-m_lastX : float
+-m_lastY : float
+}
+class "Vertex" as C_0002326256006988294087
+class C_0002326256006988294087 {
+{static} +getAttributeDescriptions() : std::array<VkVertexInputAttributeDescription,4>
+{static} +getBindingDescription() : VkVertexInputBindingDescription
+__
+}
+class "UniformBufferObject" as C_0017187272130448209222
+class C_0017187272130448209222 {
+__
+}
+class "Mesh" as C_0007904390942753393308
+class C_0007904390942753393308 {
++center() const : glm::vec3
++cleanup() : void
+-copyBuffer() : void
+-createIndexBuffer() : void
+-createVertexBuffer() : void
++indexBuffer() const : VkBuffer
++indexCount() const : uint32_t
++init() : void
++setCenter() : void
++vertexBuffer() const : VkBuffer
++vertexCount() const : uint32_t
+__
+-m_indexAllocation : VmaAllocation
+-m_indexBuffer : VkBuffer
+-m_indexCount : uint32_t
+-m_vertexAllocation : VmaAllocation
+-m_vertexBuffer : VkBuffer
+-m_vertexCount : uint32_t
+}
+class "Pipeline" as C_0004174325718107188163
+class C_0004174325718107188163 {
++cleanup() : void
+-createDescriptorSetLayout() : void
+-createGraphicsPipeline() : void
+-createRenderPass() : void
+-createShaderModule() : VkShaderModule
++descriptorSetLayout() const : VkDescriptorSetLayout
++graphicsPipeline() const : VkPipeline
++init() : void
++pipelineLayout() const : VkPipelineLayout
+{static} -readFile() : std::vector<char>
++renderPass() const : VkRenderPass
+__
+-m_descriptorSetLayout : VkDescriptorSetLayout
+-m_graphicsPipeline : VkPipeline
+-m_pipelineLayout : VkPipelineLayout
+-m_renderPass : VkRenderPass
+}
+class "Renderer" as C_0018406484507766955422
+class C_0018406484507766955422 {
++cleanup() : void
+-createCommandBuffers() : void
+-createDescriptorPool() : void
+-createDescriptorSets() : void
+-createQueryPool() : void
+-createRenderFinishedSemaphores() : void
+-createSyncObjects() : void
+-createUniformBuffers() : void
++drawFrame() : void
++getFrameStats() const : const FrameStats &
++getGpuTime() const : float
++init() : void
+-recordCommandBuffer() : void
+-recreateSwapchain() : void
++setPlayer() : void
++setRenderDistance() : void
+__
+-m_currentFrame : uint32_t
+-m_descriptorPool : VkDescriptorPool
+-m_gpuTimeMs : float
+-m_playerVisible : bool
+-m_queryPool : VkQueryPool
+-m_queryValid : bool[2]
+-m_renderDistance : float
+-m_timestampPeriod : float
+-m_tracyCtx : TracyVkCtx
+}
+class "Renderer::FrameStats" as C_0009173276199173588104
+class C_0009173276199173588104 {
+__
++sceneDrawCalls : uint32_t
++terrainChunksDrawn : uint32_t
++waterChunksDrawn : uint32_t
+}
+class "Swapchain" as C_0008308076878081539579
+class C_0008308076878081539579 {
+-chooseExtent() : VkExtent2D
+-choosePresentMode() : VkPresentModeKHR
+-chooseSurfaceFormat() : VkSurfaceFormatKHR
++cleanup() : void
+-createDepthResources() : void
++createFramebuffers() : void
+-createImageViews() : void
+-createSwapChain() : void
++depthFormat() const : VkFormat
++extent() const : VkExtent2D
+-findDepthFormat() : VkFormat
+-findSupportedFormat() : VkFormat
++framebuffer() const : VkFramebuffer
++handle() const : VkSwapchainKHR
++imageCount() const : uint32_t
++imageFormat() const : VkFormat
++init() : void
++recreate() : void
+__
+-m_depthAllocation : VmaAllocation
+-m_depthFormat : VkFormat
+-m_depthImage : VkImage
+-m_depthImageView : VkImageView
+-m_extent : VkExtent2D
+-m_imageFormat : VkFormat
+-m_swapChain : VkSwapchainKHR
+}
+class "Texture" as C_0002829778445906215252
+class C_0002829778445906215252 {
++cleanup() : void
+-copyBufferToImage() : void
+-createImageView() : void
+-createSampler() : void
+-generateMipmaps() : void
++imageView() const : VkImageView
++init() : void
+-loadFromFiles() : void
++sampler() const : VkSampler
+-transitionImageLayout() : void
+__
+-m_allocation : VmaAllocation
+-m_image : VkImage
+-m_imageView : VkImageView
+-m_layerCount : uint32_t
+-m_mipLevels : uint32_t
+-m_sampler : VkSampler
+}
+class "QueueFamilyIndices" as C_0009228134674191350837
+class C_0009228134674191350837 {
++isComplete() : bool
+__
++graphicsFamily : std::optional<uint32_t>
++presentFamily : std::optional<uint32_t>
+}
+class "SwapChainSupportDetails" as C_0009929176350295751164
+class C_0009929176350295751164 {
+__
++capabilities : VkSurfaceCapabilitiesKHR
+}
+class "VulkanContext" as C_0008559571357234037533
+class C_0008559571357234037533 {
++allocator() const : VmaAllocator
++beginSingleTimeCommands() : VkCommandBuffer
+-checkDeviceExtensionSupport() : bool
+-checkValidationLayerSupport() : bool
++cleanup() : void
++commandPool() const : VkCommandPool
++createBuffer() : void
+-createCommandPool() : void
++createImage() : void
++createImageView() : VkImageView
+-createInstance() : void
+-createLogicalDevice() : void
++device() const : VkDevice
++endSingleTimeCommands() : void
++findQueueFamilies() const : QueueFamilyIndices
+-getRequiredExtensions() : std::vector<const char *>
++graphicsQueue() const : VkQueue
++init() : void
++instance() const : VkInstance
+-isDeviceSuitable() : bool
++physicalDevice() const : VkPhysicalDevice
+-pickPhysicalDevice() : void
++presentQueue() const : VkQueue
++querySwapChainSupport() const : SwapChainSupportDetails
++surface() const : VkSurfaceKHR
+__
+-m_allocator : VmaAllocator
+-m_commandPool : VkCommandPool
+-m_device : VkDevice
+-m_graphicsQueue : VkQueue
+-m_instance : VkInstance
+-m_physicalDevice : VkPhysicalDevice
+-m_presentQueue : VkQueue
+-m_surface : VkSurfaceKHR
+}
+class "Window" as C_0006650074645323827357
+class C_0006650074645323827357 {
++Window() : void
++Window() = deleted : void
++~Window() : void
+..
++operator=() = deleted : Window &
+..
+{static} -framebufferResizeCallback() : void
++getFramebufferSize() const : void
++handle() const : GLFWwindow *
++pollEvents() const : void
++resetResizeFlag() : void
++shouldClose() const : bool
++wasResized() const : bool
+__
+-framebufferResized_ : bool
+-height_ : int
+-width_ : int
+-window_ : GLFWwindow *
+}
+class "Camera" as C_0006111862596534002478
+class C_0006111862596534002478 {
++Camera() : void
+..
++getViewMatrix() const : glm::mat4
++processKeyboard() : void
++processMouseMovement() : void
+-updateCameraVectors() : void
+__
++mouseSensitivity : float
++movementSpeed : float
++pitch : float
++thirdPerson : bool
++thirdPersonDistance : float
++yaw : float
+}
+class "Skybox" as C_0005698395257944443107
+class C_0005698395257944443107 {
++cleanup() : void
+-createDescriptorPool() : void
+-createDescriptorSetLayout() : void
+-createDescriptorSets() : void
+-createPipeline() : void
+-createUniformBuffers() : void
++init() : void
++record() : void
++updateUniforms() : void
+__
+-m_descriptorPool : VkDescriptorPool
+-m_pipeline : VkPipeline
+-m_pipelineLayout : VkPipelineLayout
+-m_setLayout : VkDescriptorSetLayout
+}
+class "Water" as C_0010631508551068750032
+class C_0010631508551068750032 {
++cleanup() : void
+-createDescriptorPool() : void
+-createDescriptorSetLayout() : void
+-createDescriptorSets() : void
+-createPipeline() : void
+-createUniformBuffers() : void
++init() : void
++record() : uint32_t
++updateUniforms() : void
+__
+-m_descriptorPool : VkDescriptorPool
+-m_pipeline : VkPipeline
+-m_pipelineLayout : VkPipelineLayout
+-m_setLayout : VkDescriptorSetLayout
+}
+class "World" as C_0001088154518318865747
+class C_0001088154518318865747 {
++World() : void
+..
++clear() : void
++getBlock() const : uint8_t
+-getIndex() const : size_t
++isSolid() const : bool
++setBlock() : void
+__
+{static} +MAX_Y : const int
+{static} +MIN_Y : const int
+{static} +RANGE_Y : const int
+-m_half : int
+-m_size : int
+}
+class "PlayerController" as C_0005287587107561980904
+class C_0005287587107561980904 {
++PlayerController() : void
+..
++getPosition() const : glm::vec3
++jump() : void
++move() : void
++update() : void
+__
+-m_grounded : bool
+-m_movementSpeed : float
+}
+class "Engine" as C_0002744279402308581819
+class C_0002744279402308581819 {
++Engine() : void
+..
+-DumpVMAMemoryStats() : void
+-cleanup() : void
+-initVulkan() : void
+-loadTerrain() : void
+-mainLoop() : void
+-regenerateTerrain() : void
++run() : void
+__
+-m_cpuTimeMs : float
+-m_fogEnabled : bool
+-m_manualTOD : float
+-m_manualTime : bool
+-m_regenerate : bool
+-m_renderDistance : float
+-m_seed : int
+-m_timeOfDay : float
+-m_worldSize : int
+}
+class "SkyKeyFrame" as C_0013379691605447954158
+class C_0013379691605447954158 {
+__
++timeOfDay : float
+}
+class "CaveGenerator" as C_0008470986577723112549
+class C_0008470986577723112549 {
++CaveGenerator() : void
+..
++generate() const : void
+__
+-m_tunnelA : OctavePerlin
+-m_tunnelB : OctavePerlin
+}
+class "TerrainGenerator" as C_0014557871028111618227
+class C_0014557871028111618227 {
++TerrainGenerator() : void
+..
++generateBase() const : TerrainMetaData
+__
+-m_highNoise : OctavePerlin
+-m_lowNoise : OctavePerlin
+-m_settings : WorldGenSettings
+}
+class "FeatureGenerator" as C_0013809982895796572362
+class C_0013809982895796572362 {
++FeatureGenerator() : void
+..
++generateMonument() const : void
++generateTrees() const : void
+__
+-m_settings : WorldGenSettings
+}
+class "SurfaceGenerator" as C_0012659986812430480145
+class C_0012659986812430480145 {
++generate() const : void
+__
+}
+C_0004030648612144945553 ..> C_0002326256006988294087
+C_0010209725340762499080 ..> C_0007904390942753393308
+C_0008261390615332338001 ..> C_0005016775666417918015
+C_0006901343979536282225 o-- C_0007266598699661834830 : -m_lastFrameTime
+C_0004402681799251141382 o-- C_0005911076960230936330 : -m_logs
+C_0017367311822273118008 --+ C_0004402681799251141382
+C_0017367311822273118008 o-- C_0005016775666417918015 : +message
+C_0004231366896648126515 ..> C_0006650074645323827357
+C_0004231366896648126515 ..> C_0006111862596534002478
+C_0004231366896648126515 ..> C_0017323141133287633692
+C_0004231366896648126515 ..> C_0004486909978997087776
+C_0004231366896648126515 --> C_0008559571357234037533 : -m_ctx
+C_0004486909978997087776 --+ C_0004231366896648126515
+C_0012115948801518301005 ..> C_0006111862596534002478
+C_0012115948801518301005 ..> C_0005287587107561980904
+C_0002326256006988294087 o-- C_0006229870000192537305 : +pos
+C_0002326256006988294087 o-- C_0006229870000192537305 : +color
+C_0002326256006988294087 o-- C_0006229870000192537305 : +texCoord
+C_0002326256006988294087 o-- C_0006229870000192537305 : +normal
+C_0017187272130448209222 o-- C_0011668248383743793436 : +view
+C_0017187272130448209222 o-- C_0011668248383743793436 : +proj
+C_0017187272130448209222 o-- C_0017323141133287633692 : +sunDir
+C_0017187272130448209222 o-- C_0017323141133287633692 : +sunColor
+C_0017187272130448209222 o-- C_0017323141133287633692 : +camPosTime
+C_0007904390942753393308 ..> C_0004030648612144945553
+C_0007904390942753393308 ..> C_0002326256006988294087
+C_0007904390942753393308 ..> C_0016534568085049769217
+C_0007904390942753393308 --> C_0008559571357234037533 : -m_ctx
+C_0007904390942753393308 o-- C_0006229870000192537305 : -m_center
+C_0004174325718107188163 ..> C_0009931248724205889199
+C_0004174325718107188163 ..> C_0005016775666417918015
+C_0004174325718107188163 --> C_0008559571357234037533 : -m_ctx
+C_0018406484507766955422 ..> C_0002829778445906215252
+C_0018406484507766955422 ..> C_0017187272130448209222
+C_0018406484507766955422 ..> C_0017323141133287633692
+C_0018406484507766955422 --> C_0008559571357234037533 : -m_ctx
+C_0018406484507766955422 --> C_0006650074645323827357 : -m_window
+C_0018406484507766955422 --> C_0008308076878081539579 : -m_swapchain
+C_0018406484507766955422 --> C_0004174325718107188163 : -m_pipeline
+C_0018406484507766955422 o-- C_0010209725340762499080 : -m_chunks
+C_0018406484507766955422 --> C_0004231366896648126515 : -m_imgui
+C_0018406484507766955422 --> C_0005698395257944443107 : -m_skybox
+C_0018406484507766955422 o-- C_0010209725340762499080 : -m_waterChunks
+C_0018406484507766955422 --> C_0010631508551068750032 : -m_water
+C_0018406484507766955422 --> C_0007904390942753393308 : -m_playerMesh
+C_0018406484507766955422 o-- C_0006229870000192537305 : -m_playerPos
+C_0018406484507766955422 o-- C_0009173276199173588104 : -m_frameStats
+C_0018406484507766955422 o-- C_0000399066951755319000 : -m_commandBuffers
+C_0018406484507766955422 o-- C_0008712699489513498051 : -m_imageAvailableSemaphores
+C_0018406484507766955422 o-- C_0008712699489513498051 : -m_renderFinishedSemaphores
+C_0018406484507766955422 o-- C_0008758998419598225250 : -m_inFlightFences
+C_0018406484507766955422 o-- C_0006229870000192537305 : -m_camPos
+C_0018406484507766955422 o-- C_0004657630820803965771 : -m_uniformBuffers
+C_0018406484507766955422 o-- C_0000889233989573441300 : -m_uniformAllocations
+C_0018406484507766955422 o-- C_0010719466398160568555 : -m_uniformMapped
+C_0018406484507766955422 o-- C_0017198007712848621832 : -m_descriptorSets
+C_0009173276199173588104 --+ C_0018406484507766955422
+C_0008308076878081539579 ..> C_0006650074645323827357
+C_0008308076878081539579 ..> C_0006520968228574216655
+C_0008308076878081539579 ..> C_0006365318248119751687
+C_0008308076878081539579 ..> C_0017585778497112289555
+C_0008308076878081539579 --> C_0008559571357234037533 : -m_ctx
+C_0008308076878081539579 o-- C_0017566831327397059886 : -m_images
+C_0008308076878081539579 o-- C_0002279127710303554657 : -m_imageViews
+C_0008308076878081539579 o-- C_0012525591231535981228 : -m_framebuffers
+C_0002829778445906215252 ..> C_0008261390615332338001
+C_0002829778445906215252 --> C_0008559571357234037533 : -m_ctx
+C_0009929176350295751164 o-- C_0006520968228574216655 : +formats
+C_0009929176350295751164 o-- C_0006365318248119751687 : +presentModes
+C_0008559571357234037533 ..> C_0006650074645323827357
+C_0008559571357234037533 ..> C_0009228134674191350837
+C_0008559571357234037533 ..> C_0009929176350295751164
+C_0008559571357234037533 ..> C_0012325347675355615514
+C_0006650074645323827357 o-- C_0005016775666417918015 : -title_
+C_0006111862596534002478 ..> C_0011668248383743793436
+C_0006111862596534002478 o-- C_0006229870000192537305 : +position
+C_0006111862596534002478 o-- C_0006229870000192537305 : +front
+C_0006111862596534002478 o-- C_0006229870000192537305 : +up
+C_0005698395257944443107 ..> C_0017187272130448209222
+C_0005698395257944443107 --> C_0008559571357234037533 : -m_ctx
+C_0005698395257944443107 o-- C_0017198007712848621832 : -m_descriptorSets
+C_0005698395257944443107 o-- C_0004657630820803965771 : -m_uniformBuffers
+C_0005698395257944443107 o-- C_0000889233989573441300 : -m_uniformAllocations
+C_0005698395257944443107 o-- C_0010719466398160568555 : -m_uniformMapped
+C_0010631508551068750032 ..> C_0017187272130448209222
+C_0010631508551068750032 ..> C_0010209725340762499080
+C_0010631508551068750032 ..> C_0007904390942753393308
+C_0010631508551068750032 ..> C_0006229870000192537305
+C_0010631508551068750032 --> C_0008559571357234037533 : -m_ctx
+C_0010631508551068750032 o-- C_0017198007712848621832 : -m_descriptorSets
+C_0010631508551068750032 o-- C_0004657630820803965771 : -m_uniformBuffers
+C_0010631508551068750032 o-- C_0000889233989573441300 : -m_uniformAllocations
+C_0010631508551068750032 o-- C_0010719466398160568555 : -m_uniformMapped
+C_0001088154518318865747 o-- C_0007888167979440707716 : -m_voxelMap
+C_0005287587107561980904 ..> C_0001088154518318865747
+C_0005287587107561980904 o-- C_0006229870000192537305 : -m_position
+C_0005287587107561980904 o-- C_0006229870000192537305 : -m_velocity
+C_0005287587107561980904 o-- C_0006229870000192537305 : -m_pendingMovement
+C_0005287587107561980904 o-- C_0006229870000192537305 : -m_halfSize
+C_0002744279402308581819 o-- C_0006650074645323827357 : -window_
+C_0002744279402308581819 o-- C_0006111862596534002478 : -camera
+C_0002744279402308581819 o-- C_0004402681799251141382 : -m_validationLog
+C_0002744279402308581819 o-- C_0006901343979536282225 : -time
+C_0002744279402308581819 o-- C_0008559571357234037533 : -m_context
+C_0002744279402308581819 o-- C_0008308076878081539579 : -m_swapchain
+C_0002744279402308581819 o-- C_0002829778445906215252 : -m_texture
+C_0002744279402308581819 o-- C_0012115948801518301005 : -m_input
+C_0002744279402308581819 o-- C_0004174325718107188163 : -m_pipeline
+C_0002744279402308581819 o-- C_0010209725340762499080 : -m_chunks
+C_0002744279402308581819 o-- C_0010209725340762499080 : -m_waterChunks
+C_0002744279402308581819 o-- C_0001088154518318865747 : -m_world
+C_0002744279402308581819 o-- C_0004231366896648126515 : -m_imgui
+C_0002744279402308581819 o-- C_0018406484507766955422 : -m_renderer
+C_0002744279402308581819 o-- C_0005698395257944443107 : -m_skybox
+C_0002744279402308581819 o-- C_0010631508551068750032 : -m_water
+C_0002744279402308581819 o-- C_0007904390942753393308 : -m_playerMesh
+C_0002744279402308581819 o-- C_0005287587107561980904 : -m_playerController
+C_0002744279402308581819 o-- C_0017323141133287633692 : -m_skyColor
+C_0013379691605447954158 o-- C_0017323141133287633692 : +color
+C_0008470986577723112549 ..> C_0001088154518318865747
+C_0014557871028111618227 ..> C_0001088154518318865747
+C_0013809982895796572362 ..> C_0001088154518318865747
+C_0012659986812430480145 ..> C_0001088154518318865747
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml
