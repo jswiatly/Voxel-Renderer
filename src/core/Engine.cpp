@@ -56,12 +56,15 @@ void Engine::initVulkan() {
     m_water.init(m_context, m_pipeline.renderPass());
     m_texture.init(m_context, TEXTURE_PATHS);
     DumpVMAMemoryStats(m_context.allocator(), "vma_stats_init.json");
-    loadTerrain(m_worldSize, m_seed);
+    // loadTerrain(m_worldSize, m_seed);
+
+    /*
     m_entities = {
         Entity({-3.0f, 100.0f, -6.0f}),
         Entity({0.0f, 100.0f, -8.0f}),
         Entity({3.0f, 100.0f, -6.0f}),
     };
+    */
     const BlockMeshData block = buildBlockMesh({0.8f, 1.8f, 0.8f}, {0.9f, 0.25f, 0.2f});
     m_playerMesh.init(m_context, block.vertices, block.indices);
     m_imgui.init(m_context, window_, m_pipeline.renderPass());

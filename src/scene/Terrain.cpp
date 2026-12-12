@@ -146,7 +146,7 @@ void generateWorld(World& world, const TerrainParams& params) {
 
 };
 
-std::vector<Chunk> buildChunkMeshes(const World& world, int worldSize) {   
+std::vector<Chunk> buildChunkMeshes(const World& world, int worldSize) {
 
 };
 
