@@ -6,7 +6,6 @@
 ## Lighting & Visuals
 - [ ] **Voxel Ambient Occlusion (AO)**
 
-
 - [ ] **Multithreading** - Move chunk generation and meshing to worker threads.
 
 ## Mechanics & Debugging
@@ -17,3 +16,6 @@
 - [ ] **Cleanup**
 - [ ] **CodeReview**
 - [ ] **UI UPDATE - VIEWPORT**
+
+
+- [ ] Abstract Engine parts to ease out the development process, codebase is a mess right now
