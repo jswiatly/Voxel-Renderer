@@ -19,4 +19,10 @@
 
 
 - [ ] Abstract Engine parts to ease out the development process, codebase is a mess right now
-- [ ] Is making everything in UI with ImGui right?
+- [ ] Is making everything in UI with ImGui right? // Prob yes according to docs
+
+===== CHRISTMAS SPECIAL ======
+
+I would love to stall a little more and prep with Khronos docs to understand fundamentals better and refactor the codebase
+Here's the list of good ideas:
+//
